@@ -1,0 +1,6 @@
+python
+asyncio
+redis-streams
+postgresql
+prometheus
+kubernetes

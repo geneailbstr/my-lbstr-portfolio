@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Blockchain Analytics API
+  version: 1.0.0
+  description: Multi-chain data pipeline with real-time analytics
+
+servers:
+  - url: https://api.blockchain-analytics.example.com/v1
+
+paths:
+  /transactions:
+    get:
+      summary: Query blockchain transactions
+      parameters:
+        - name: chain
+          in: query
+          schema:
+            type: string
+            enum: [ethereum, solana, bitcoin]
+        - name: address
+          in: query
+          schema:
+            type: string
+            example: "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+      responses:
+        '200':
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    hash:
+                      type: string
+                    timestamp:
+                      type: string
+                    value:
+                      type: number
+
+  /analytics/whale-alerts:
+    get:
+      summary: Get whale movement alerts
+      parameters:
+        - name: threshold_usd
+          in: query
+          schema:
+            type: number
+            default: 100000
+      responses:
+        '200':
+          description: Whale alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    chain:
+                      type: string
+                    amount_usd:
+                      type: number
+                    address:
+                      type: string
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth/token

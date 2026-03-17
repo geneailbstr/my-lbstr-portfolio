@@ -1,0 +1,7 @@
+python
+fastapi
+redis
+postgresql
+tensorflow
+websocket
+docker

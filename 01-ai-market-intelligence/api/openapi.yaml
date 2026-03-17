@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: AI Market Intelligence API
+  version: 1.0.0
+  description: Real-time market data aggregation with ML-powered signals
+
+servers:
+  - url: https://api.market-intel.example.com/v1
+
+paths:
+  /signals:
+    get:
+      summary: Get real-time trading signals
+      parameters:
+        - name: symbol
+          in: query
+          schema:
+            type: string
+            example: BTC-USD
+        - name: timeframe
+          in: query
+          schema:
+            type: string
+            enum: [1m, 5m, 15m, 1h]
+      responses:
+        '200':
+          description: Signal generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  signal:
+                    type: string
+                    enum: [BUY, SELL, HOLD]
+                  confidence:
+                    type: number
+                    example: 0.75
+                  latency_ms:
+                    type: integer
+                    example: 8
+
+  /market-data:
+    get:
+      summary: Stream live market data
+      responses:
+        '200':
+          description: WebSocket stream URL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ws_url:
+                    type: string
+                    example: wss://stream.market-intel.example.com/ws
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth/token
+          scopes:
+            read: Read market data
+            write: Generate signals

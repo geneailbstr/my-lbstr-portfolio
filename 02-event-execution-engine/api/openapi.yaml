@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Event Execution Engine API
+  version: 1.0.0
+  description: High-frequency trading execution with risk management
+
+servers:
+  - url: https://api.execution-engine.example.com/v1
+
+paths:
+  /orders:
+    post:
+      summary: Execute trade order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                symbol:
+                  type: string
+                  example: MES
+                side:
+                  type: string
+                  enum: [BUY, SELL]
+                quantity:
+                  type: integer
+                  example: 10
+                stop_loss_ticks:
+                  type: integer
+                  example: 100
+      responses:
+        '201':
+          description: Order executed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                    example: "ord_abc123"
+                  status:
+                    type: string
+                    enum: [FILLED, PENDING, REJECTED]
+                  execution_time_ms:
+                    type: integer
+                    example: 3
+
+  /risk/compliance:
+    get:
+      summary: Check Tradify compliance
+      responses:
+        '200':
+          description: Compliance status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  allowed:
+                    type: boolean
+                  daily_pnl:
+                    type: number
+                  distance_to_breach:
+                    type: number
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth/token
